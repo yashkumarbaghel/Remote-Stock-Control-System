@@ -5,7 +5,7 @@
 		static Scanner scnr = new Scanner(System.in);
 			public static void main(String[] args) 
 			{
-				// Welcome message
+				// Welcome message - Yash 
 				System.out.println("   #################################################   ");
 				System.out.println(" ##################################################### ");
 				System.out.println("#######################################################");
@@ -156,7 +156,7 @@
 					
 					
 					}
-					scnr.close();  	
+					scnr.close();  	// scanner closed
 		     }
 		
 	}
