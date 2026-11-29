@@ -6,13 +6,13 @@
 			public static void main(String[] args) 
 			{
 				// Welcome message - Yash 
-				System.out.println("   #################################################   ");
-				System.out.println(" ##################################################### ");
-				System.out.println("#######################################################");
-				System.out.println("	Welcome to Remote Stock Control System");
-				System.out.println("#######################################################");
-				System.out.println(" ##################################################### ");
-				System.out.println("   #################################################   ");
+				System.out.println("    #################################################   ");
+				System.out.println("  ##################################################### ");
+				System.out.println(" #######################################################");
+				System.out.println("#####   Welcome to Remote Stock Control System    #######");
+				System.out.println(" #######################################################");
+				System.out.println("  ##################################################### ");
+				System.out.println("    #################################################   ");
 				
 
 					try {
@@ -67,7 +67,7 @@
 							             }
 							System.out.println("");
 							System.out.println("#######################################################");
-							System.out.println("                 Product added.");
+							System.out.println("################   Product added.   ###################");
 							System.out.println("#######################################################");
 						} break;
 						case ("b"):
@@ -103,7 +103,7 @@
 							             }
 							System.out.println("");
 							System.out.println("#######################################################");
-							System.out.println("                 Detail edited.");
+							System.out.println("##############    Detail edited.    ###################");
 							System.out.println("#######################################################");
 						} break;
 						case ("d"):
@@ -122,7 +122,7 @@
 							             }
 							System.out.println("");
 							System.out.println("#######################################################");
-							System.out.println("                 Product deleted.");
+							System.out.println("#############    Product deleted.    ##################");
 							System.out.println("#######################################################");
 						} break;
 						case("e"):
@@ -142,13 +142,13 @@
 							             }
 							System.out.println("");
 							System.out.println("#######################################################");
-							System.out.println("      System closed successfully. Restart again.");
+							System.out.println("####  System closed successfully. Restart again.   ####");
 							System.out.println("#######################################################");
 						} break;
 						default:
 						{
 							System.out.println("#######################################################");
-							System.out.println("         Invalid input. Enter option a to e.");
+							System.out.println("######   Invalid input. Enter option a to e.     ######");
 							System.out.println("#######################################################");
 						}
 					}
