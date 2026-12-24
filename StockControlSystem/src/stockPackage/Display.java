@@ -5,7 +5,7 @@
 		static Scanner scnr = new Scanner(System.in);
 			public static void main(String[] args) 
 			{
-				// Welcome message - Yash 
+				// Welcome message 
 				System.out.println("    #################################################   ");
 				System.out.println("  ##################################################### ");
 				System.out.println(" #######################################################");
@@ -40,20 +40,23 @@
 					boolean exit = true;
 					while (exit)
 					{
-						System.out.println("Select option (a-e): ");
-						System.out.println("Option a. Add new product.");
-						System.out.println("Option b. View specific product.");
-						System.out.println("Option c. Edit detail of specific product.");
-						System.out.println("Option d. Delete specific product.");
-						System.out.println("Option e. Exit.");
+						System.out.println("Select option (1-5): ");
+						System.out.println("Option 1. Add new product.");
+						System.out.println("Option 2. View specific product.");
+						System.out.println("Option 3. Edit detail of specific product.");
+						System.out.println("Option 4. Delete specific product.");
+						System.out.println("Option 5. Exit.");
 						
-						String e = scnr.next();
+						int choice = scnr.nextInt();
+						scnr.nextLine();
 						
-						switch (e)
+						switch (choice)
 					{
-						case ("a"):
+						case 1:
 						{					
-							System.out.print("Adding new product.");
+							System.out.print("Add name: ");
+							String name = scnr.nextLine();
+							
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -70,7 +73,7 @@
 							System.out.println("################   Product added.   ###################");
 							System.out.println("#######################################################");
 						} break;
-						case ("b"):
+						case 2:
 						{
 							System.out.print("Showing specific product.");
 							try {
@@ -87,7 +90,7 @@
 							System.out.println("");
 							System.out.println("#######################################################");
 						} break;
-						case ("c"):
+						case 3:
 						{
 							System.out.print("Editing detail.");
 							try {
@@ -106,7 +109,7 @@
 							System.out.println("##############    Detail edited.    ###################");
 							System.out.println("#######################################################");
 						} break;
-						case ("d"):
+						case 4:
 						{ 
 							System.out.print("Deleting product.");
 							try {
@@ -125,7 +128,7 @@
 							System.out.println("#############    Product deleted.    ##################");
 							System.out.println("#######################################################");
 						} break;
-						case("e"):
+						case 5:
 						{
 							exit = false;
 							System.out.print("Exiting system.");
@@ -148,7 +151,7 @@
 						default:
 						{
 							System.out.println("#######################################################");
-							System.out.println("######   Invalid input. Enter option a to e.     ######");
+							System.out.println("######   Invalid input. Enter option 1 to 5.     ######");
 							System.out.println("#######################################################");
 						}
 					}
