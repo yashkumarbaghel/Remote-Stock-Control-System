@@ -1,10 +1,18 @@
-	 package stockPackage;
-		import java.util.Scanner;
-		public class Display 
-		{
-		static Scanner scnr = new Scanner(System.in);
-			public static void main(String[] args) 
-			{
+package stockPackage;
+import java.util.Scanner;
+public class Display {
+			public static void main(String[] args) {
+				
+				Scanner scnr = new Scanner(System.in);
+				String name;
+				String productID;
+				String category;
+				double price;
+				int quantity;
+				boolean availability;
+				Product product1 = null;
+				
+				
 				// Welcome message 
 				System.out.println("    #################################################   ");
 				System.out.println("  ##################################################### ");
@@ -55,8 +63,20 @@
 						case 1:
 						{					
 							System.out.print("Add name: ");
-							String name = scnr.nextLine();
-							
+							name = scnr.nextLine();
+							System.out.print("Add ProductID: ");
+							productID = scnr.nextLine();
+							System.out.print("Add Category: ");
+							category = scnr.nextLine();
+							System.out.print("Add Price: ");
+							price = scnr.nextDouble();
+							System.out.print("Add Quantity: ");
+							quantity = scnr.nextInt();
+							scnr.nextLine();
+ 							System.out.print("Add Availability: ");
+							availability = scnr.nextBoolean();
+
+							product1 = new Product(name, productID, category, price, quantity, availability);
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -75,7 +95,9 @@
 						} break;
 						case 2:
 						{
-							System.out.print("Showing specific product.");
+							if (product1 != null)
+							{
+							System.out.println("Showing specific product.");
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -87,12 +109,43 @@
 							             {
 								            e1.printStackTrace(); 
 							             }
-							System.out.println("");
+								System.out.println("");
+								System.out.println("#######################################################");
+								System.out.println("Name: " + product1.getName());
+							}
+							else 
+							{
+								System.out.println("#######################################################");
+								System.out.println("First add product. ");
+							}
 							System.out.println("#######################################################");
 						} break;
 						case 3:
 						{
-							System.out.print("Editing detail.");
+							if (product1 != null)
+							{
+								
+							System.out.print("Change name: ");
+							String newname = scnr.nextLine();
+							product1.setName(newname);
+							System.out.print("Add ProductID: ");
+							String newID = scnr.nextLine();
+							product1.setproductID(newID);
+							System.out.print("Add Category: ");
+							String newcategory = scnr.nextLine();
+							product1.setCategory(newcategory);
+							System.out.print("Add Price: ");
+							double newprice = scnr.nextDouble();
+							product1.setPrice(newprice);
+							System.out.print("Add Quantity: ");
+							int newquantity = scnr.nextInt();
+							scnr.nextLine();
+							product1.setQuantity(newquantity);
+ 							System.out.print("Add Availability: ");
+							boolean newavailability = scnr.nextBoolean();
+							product1.setAvailability(newavailability);
+ 							System.out.print("Editing detail.");
+
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -108,6 +161,14 @@
 							System.out.println("#######################################################");
 							System.out.println("##############    Detail edited.    ###################");
 							System.out.println("#######################################################");
+							}
+							else 
+							{
+								System.out.println("#######################################################");
+								System.out.println("First add product. ");
+								System.out.println("#######################################################");
+
+							}
 						} break;
 						case 4:
 						{ 
