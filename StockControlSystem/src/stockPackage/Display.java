@@ -158,7 +158,7 @@ public class Display {
 						{
 							if (!products.isEmpty())
 							{
-							System.out.println("Listing products.");
+							System.out.print("Listing products.");
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
