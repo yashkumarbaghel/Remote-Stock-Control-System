@@ -46,10 +46,11 @@ public class Display {
 					{
 						System.out.println("Select option (1-5): ");
 						System.out.println("1. Add new product.");
-						System.out.println("2. View specific product.");
-						System.out.println("3. Edit detail of specific product.");
-						System.out.println("4. Delete specific product.");
-						System.out.println("5. Exit.");
+						System.out.println("2. View all product.");
+						System.out.println("3. Search specific product.");
+						System.out.println("4. Edit detail of specific product.");
+						System.out.println("5. Delete specific product.");
+						System.out.println("6. Exit.");
 						
 						int choice = scnr.nextInt();
 						scnr.nextLine();
@@ -187,6 +188,37 @@ public class Display {
 						case 3:
 						{
 							if (!products.isEmpty())
+							{
+								System.out.println("Enter productID to search: ");
+								String searchID = scnr.nextLine();
+								
+								boolean found = false;
+								
+								for (Product product1 : products)
+								{
+									if (product1.getproductID().equalsIgnoreCase(searchID))
+									{
+										product1.displayDetails();
+										found = true;
+										break;
+									}
+								}
+								if (!found)
+								{
+									System.out.println("Product not found. ");
+								}
+							}
+							else 
+							{
+								System.out.println("#######################################################");
+								System.out.println("First add product. ");
+								System.out.println("#######################################################");
+							}
+						} break;
+						
+						case 4:
+						{
+							if (!products.isEmpty())
 							{	
 							System.out.print("Change name: ");
 							String newname = scnr.nextLine();
@@ -231,11 +263,10 @@ public class Display {
 								System.out.println("#######################################################");
 								System.out.println("First add product. ");
 								System.out.println("#######################################################");
-
 							}
 						} break;
 						
-						case 4:
+						case 5:
 						{ 
 							if (!products.isEmpty())
 							{
@@ -261,11 +292,10 @@ public class Display {
 								System.out.println("#######################################################");
 								System.out.println("First add product. ");
 								System.out.println("#######################################################");
-
 							}
 						} break;
 						
-						case 5:
+						case 6:
 						{
 							exit = false;
 							System.out.print("Exiting system.");
@@ -288,13 +318,10 @@ public class Display {
 						default:
 						{
 							System.out.println("#######################################################");
-							System.out.println("######   Invalid input. Enter option 1 to 5.     ######");
+							System.out.println("######   Invalid input. Enter option 1 to 6.     ######");
 							System.out.println("#######################################################");
 						}
 					}
-					
-					
-					
 					}
 					scnr.close();  	// scanner closed
 		     }
