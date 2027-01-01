@@ -1,5 +1,6 @@
 package stockPackage;
 import java.util.Scanner;
+import java.util.ArrayList;
 public class Display {
 			public static void main(String[] args) {
 				
@@ -10,10 +11,9 @@ public class Display {
 				double price;
 				int quantity;
 				boolean availability;
-				Product product1 = null;
-				
-				
-				// Welcome message 
+				ArrayList<Product> products = new ArrayList<>();
+			
+														// Welcome message 
 				System.out.println("    #################################################   ");
 				System.out.println("  ##################################################### ");
 				System.out.println(" #######################################################");
@@ -22,7 +22,6 @@ public class Display {
 				System.out.println("  ##################################################### ");
 				System.out.println("    #################################################   ");
 				
-
 					try {
 					       for (int i = 1; i <= 3; i++) 
 					           {
@@ -33,8 +32,7 @@ public class Display {
 					             {
 						            e.printStackTrace(); 
 					             }
-					
-					
+
 					String C;
 					do {
 		            System.out.println("Press C to continue.");
@@ -43,8 +41,6 @@ public class Display {
 		            
 					   } while (!C.equalsIgnoreCase("C"));
 
-						
-					
 					boolean exit = true;
 					while (exit)
 					{
@@ -138,7 +134,8 @@ public class Display {
 								}
 							}
 
-							product1 = new Product(name, productID, category, price, quantity, availability);
+							Product product1 = new Product(name, productID, category, price, quantity, availability);
+							products.add(product1);
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -155,11 +152,12 @@ public class Display {
 							System.out.println("################   Product added.   ###################");
 							System.out.println("#######################################################");
 						} break;
+						
 						case 2:
 						{
-							if (product1 != null)
+							if (!products.isEmpty())
 							{
-							System.out.println("Showing specific product.");
+							System.out.println("Listing products.");
 							try {
 							       for (int i = 1; i <= 6; i++) 
 							           {
@@ -172,41 +170,44 @@ public class Display {
 								            e1.printStackTrace(); 
 							             }
 								System.out.println("");
-								System.out.println("#######################################################");
+								for (Product product1 : products)
+								{
 								product1.displayDetails();
+								System.out.println("");
+								}
 							}
 							else 
 							{
 								System.out.println("#######################################################");
 								System.out.println("First add product. ");
+								System.out.println("#######################################################");
 							}
-							System.out.println("#######################################################");
 						} break;
+						
 						case 3:
 						{
-							if (product1 != null)
-							{
-								
+							if (!products.isEmpty())
+							{	
 							System.out.print("Change name: ");
 							String newname = scnr.nextLine();
-							product1.setName(newname);
+		//					product1.setName(newname);
 							System.out.print("Change ProductID: ");
 							String newID = scnr.nextLine();
-							product1.setproductID(newID);
+		//					product1.setproductID(newID);
 							System.out.print("Change Category: ");
 							String newcategory = scnr.nextLine();
-							product1.setCategory(newcategory);
+		//					product1.setCategory(newcategory);
 							System.out.print("Change Price: ");
 							double newprice = scnr.nextDouble();
 							scnr.nextLine();
-							product1.setPrice(newprice);
+			//				product1.setPrice(newprice);
 							System.out.print("Change Quantity: ");
 							int newquantity = scnr.nextInt();
 							scnr.nextLine();
-							product1.setQuantity(newquantity);
+		//					product1.setQuantity(newquantity);
  							System.out.print("Change Availability: ");
 							boolean newavailability = scnr.nextBoolean();
-							product1.setAvailability(newavailability);
+		//					product1.setAvailability(newavailability);
  							System.out.print("Editing detail.");
 
 							try {
@@ -233,8 +234,11 @@ public class Display {
 
 							}
 						} break;
+						
 						case 4:
 						{ 
+							if (!products.isEmpty())
+							{
 							System.out.print("Deleting product.");
 							try {
 							       for (int i = 1; i <= 6; i++) 
@@ -251,7 +255,16 @@ public class Display {
 							System.out.println("#######################################################");
 							System.out.println("#############    Product deleted.    ##################");
 							System.out.println("#######################################################");
+							} 
+							else 
+							{
+								System.out.println("#######################################################");
+								System.out.println("First add product. ");
+								System.out.println("#######################################################");
+
+							}
 						} break;
+						
 						case 5:
 						{
 							exit = false;
