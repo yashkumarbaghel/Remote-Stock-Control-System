@@ -49,11 +49,11 @@ public class Display {
 					while (exit)
 					{
 						System.out.println("Select option (1-5): ");
-						System.out.println("Option 1. Add new product.");
-						System.out.println("Option 2. View specific product.");
-						System.out.println("Option 3. Edit detail of specific product.");
-						System.out.println("Option 4. Delete specific product.");
-						System.out.println("Option 5. Exit.");
+						System.out.println("1. Add new product.");
+						System.out.println("2. View specific product.");
+						System.out.println("3. Edit detail of specific product.");
+						System.out.println("4. Delete specific product.");
+						System.out.println("5. Exit.");
 						
 						int choice = scnr.nextInt();
 						scnr.nextLine();
@@ -112,7 +112,7 @@ public class Display {
 							             }
 								System.out.println("");
 								System.out.println("#######################################################");
-								System.out.println("Name: " + product1.getName());
+								product1.displayDetails();
 							}
 							else 
 							{

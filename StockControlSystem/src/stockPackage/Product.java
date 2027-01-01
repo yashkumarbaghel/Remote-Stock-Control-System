@@ -72,4 +72,14 @@ public class Product {
 	{
 		this.availability = availability;
 	}
+								// method
+	public void displayDetails()
+	{
+		System.out.println("Name: " + name);
+		System.out.println("ProductID: " + productID);
+		System.out.println("Category: " + category);
+		System.out.println("Price: " + price);
+		System.out.println("Quantity: " + quantity);
+		System.out.println("Availability: " + availability);
+	}
 }
