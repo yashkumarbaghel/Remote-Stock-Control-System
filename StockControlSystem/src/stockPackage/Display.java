@@ -68,14 +68,75 @@ public class Display {
 							productID = scnr.nextLine();
 							System.out.print("Add Category: ");
 							category = scnr.nextLine();
-							System.out.print("Add Price: ");
-							price = scnr.nextDouble();
-							scnr.nextLine();
-							System.out.print("Add Quantity: ");
-							quantity = scnr.nextInt();
-							scnr.nextLine();
- 							System.out.print("Add Availability(true/false): ");
-							availability = scnr.nextBoolean();
+							
+							while(true)
+							{
+								System.out.print("Add Price: ");
+								if (scnr.hasNextDouble())
+								{
+									 price = scnr.nextDouble();
+									 scnr.nextLine();
+									 
+								    if (price > 0)
+									 {
+										 break;
+									 }
+									else 
+									{
+										System.out.println("Invalid input. Price cannot be negative.");
+									}
+								}
+								else 
+								{
+									System.out.println("Invalid input. Price cannot be string.");
+									scnr.nextLine();
+								}
+							}
+
+							while (true)
+							{
+								System.out.print("Add Quantity: ");
+								if (scnr.hasNextInt())
+								{
+									quantity = scnr.nextInt();
+									scnr.nextLine();
+									
+									if (quantity >= 0)
+										{
+											break;
+										}
+									else 
+									{
+										System.out.println("Invalid input. Quantity cannot be negative.");
+									}
+								} 
+								else
+								{
+									System.out.println("Invalid input. Quantity cannot be string.");
+									scnr.nextLine();
+								}
+							}
+							
+							String input;
+							while (true)
+							{
+	 							System.out.print("Add Availability(true/false): ");
+	 							input = scnr.nextLine().trim();
+								if (input.equalsIgnoreCase("true"))
+								{
+									availability = true;
+									break;
+								}
+								else if (input.equalsIgnoreCase("false"))
+								{
+									availability = false;
+									break;
+								}
+								else
+								{
+									System.out.println("Invalid input. Please type 'true' or 'false'.");
+								}
+							}
 
 							product1 = new Product(name, productID, category, price, quantity, availability);
 							try {
